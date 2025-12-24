@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Altabique Couture | Secure Payment</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+</head>
+
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container">
+            <p>✨ Free Shipping on Orders Above ₹4999 | Premium Packaging | Easy Returns ✨</p>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-top">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" aria-label="Open menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="logo">
+                        <a href="index.html">
+                            <h1>Altabique Couture</h1>
+                            <span class="tagline">Ethnic Wear</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="header-center">
+                    <nav class="main-nav">
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="shop.html?category=men">Men</a></li>
+                            <li><a href="shop.html?category=wedding">Wedding</a></li>
+                            <li><a href="shop.html?category=festive">Festive</a></li>
+                            <li><a href="shop.html?category=couture">Couture</a></li>
+                            <li><a href="shop.html">Shop All</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="search-btn" aria-label="Search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <a href="#" class="wishlist-btn" aria-label="Wishlist">
+                            <i class="far fa-heart"></i>
+                            <span class="wishlist-count">0</span>
+                        </a>
+                        <a href="cart.html" class="cart-btn" aria-label="Cart">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                        <button class="theme-toggle" aria-label="Toggle theme">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Checkout Progress -->
+    <section class="checkout-progress">
+        <div class="container">
+            <div class="progress-steps">
+                <div class="step active">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Cart</div>
+                </div>
+                <div class="step active">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Information</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Shipping</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Payment</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Content -->
+    <main class="checkout-page">
+        <div class="container">
+            <div class="checkout-container">
+                <!-- Checkout Form -->
+                <div class="checkout-form-section">
+                    <div class="section-header">
+                        <h2>Shipping Information</h2>
+                        <p>Enter your details for delivery</p>
+                    </div>
+
+                    <form id="checkoutForm" class="checkout-form">
+                        <!-- Contact Information -->
+                        <div class="form-section">
+                            <h3>Contact Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email" class="form-label required">Email Address</label>
+                                    <input type="email" id="email" name="email" class="form-input" required>
+                                    <div class="form-hint">Order confirmation will be sent to this email</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone" class="form-label required">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone" class="form-input" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Shipping Address -->
+                        <div class="form-section">
+                            <h3>Shipping Address</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName" class="form-label required">First Name</label>
+                                    <input type="text" id="firstName" name="firstName" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName" class="form-label required">Last Name</label>
+                                    <input type="text" id="lastName" name="lastName" class="form-input" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address" class="form-label required">Street Address</label>
+                                <input type="text" id="address" name="address" class="form-input" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city" class="form-label required">City</label>
+                                    <input type="text" id="city" name="city" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="state" class="form-label required">State</label>
+                                    <select id="state" name="state" class="form-input" required>
+                                        <option value="">Select State</option>
+                                        <option value="MH">Maharashtra</option>
+                                        <option value="DL">Delhi</option>
+                                        <option value="KA">Karnataka</option>
+                                        <option value="TN">Tamil Nadu</option>
+                                        <option value="GJ">Gujarat</option>
+                                        <option value="RJ">Rajasthan</option>
+                                        <option value="UP">Uttar Pradesh</option>
+                                        <option value="WB">West Bengal</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="pincode" class="form-label required">PIN Code</label>
+                                    <input type="text" id="pincode" name="pincode" class="form-input" required
+                                        pattern="[0-9]{6}">
+                                </div>
+                                <div class="form-group">
+                                    <label for="country" class="form-label required">Country</label>
+                                    <select id="country" name="country" class="form-input" required>
+                                        <option value="IN">India</option>
+                                        <option value="US">United States</option>
+                                        <option value="UK">United Kingdom</option>
+                                        <option value="AE">United Arab Emirates</option>
+                                        <option value="CA">Canada</option>
+                                        <option value="AU">Australia</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Shipping Method -->
+                        <div class="form-section">
+                            <h3>Shipping Method</h3>
+                            <div class="shipping-options">
+                                <div class="shipping-option selected">
+                                    <input type="radio" id="standard" name="shipping" value="standard" checked>
+                                    <label for="standard">
+                                        <span class="option-title">Standard Shipping</span>
+                                        <span class="option-description">5-7 business days</span>
+                                        <span class="option-price">Free</span>
+                                    </label>
+                                </div>
+
+                                <div class="shipping-option">
+                                    <input type="radio" id="express" name="shipping" value="express">
+                                    <label for="express">
+                                        <span class="option-title">Express Shipping</span>
+                                        <span class="option-description">2-3 business days</span>
+                                        <span class="option-price">₹299</span>
+                                    </label>
+                                </div>
+
+                                <div class="shipping-option">
+                                    <input type="radio" id="next-day" name="shipping" value="next-day">
+                                    <label for="next-day">
+                                        <span class="option-title">Next Day Delivery</span>
+                                        <span class="option-description">Next business day</span>
+                                        <span class="option-price">₹599</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Save Address -->
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="saveAddress" name="saveAddress">
+                            <label for="saveAddress">Save this address for future orders</label>
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="form-navigation">
+                            <a href="cart.html" class="btn btn-outline">
+                                <i class="fas fa-arrow-left"></i> Back to Cart
+                            </a>
+                            <button type="button" id="continueShipping" class="btn btn-primary">
+                                Continue to Shipping <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary-section">
+                    <div class="order-summary">
+                        <h3>Order Summary</h3>
+
+                        <div class="order-items" id="checkoutOrderItems">
+                            <!-- Order items will be populated by JavaScript -->
+                        </div>
+
+                        <div class="order-totals">
+                            <div class="total-row">
+                                <span>Subtotal</span>
+                                <span id="checkoutSubtotal">₹0</span>
+                            </div>
+                            <div class="total-row">
+                                <span>Shipping</span>
+                                <span id="checkoutShipping">Free</span>
+                            </div>
+                            <div class="total-row">
+                                <span>Tax (GST 18%)</span>
+                                <span id="checkoutTax">₹0</span>
+                            </div>
+                            <div class="total-row total">
+                                <span>Total</span>
+                                <span id="checkoutTotal">₹0</span>
+                            </div>
+                        </div>
+
+                        <div class="order-note">
+                            <i class="fas fa-lock"></i>
+                            <span>Secure SSL encrypted checkout</span>
+                        </div>
+
+                        <div class="customer-support">
+                            <h4>Need Help?</h4>
+                            <p><i class="fas fa-phone"></i> Call us: +91 8920806070</p>
+                            <p><i class="fas fa-clock"></i> Available 10AM-8PM, Mon-Sat</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Trust Indicators -->
+    <section class="trust-indicators">
+        <div class="container">
+            <div class="indicators-grid">
+                <div class="indicator">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Secure Payment</span>
+                </div>
+                <div class="indicator">
+                    <i class="fas fa-truck"></i>
+                    <span>Free Shipping Over ₹4999</span>
+                </div>
+                <div class="indicator">
+                    <i class="fas fa-undo"></i>
+                    <span>Easy 15-Day Returns</span>
+                </div>
+                <div class="indicator">
+                    <i class="fas fa-headset"></i>
+                    <span>24/7 Customer Support</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col footer-brand">
+                    <div class="footer-logo">
+                        <h2>Altabique Couture</h2>
+                        <span class="tagline">Ethnic Wear</span>
+                    </div>
+                    <p class="footer-description">Redefining luxury ethnic fashion with contemporary designs and
+                        timeless craftsmanship.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="shop.html?category=men">Men's Collection</a></li>
+                        <li><a href="shop.html?category=wedding">Wedding Wear</a></li>
+                        <li><a href="shop.html?category=festive">Festive Wear</a></li>
+                        <li><a href="shop.html?category=couture">Couture Line</a></li>
+                        <li><a href="shop.html?category=accessories">Accessories</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Return & Exchange</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>About Us</h3>
+                    <ul>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="#">Craftsmanship</a></li>
+                        <li><a href="#">Stores</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Luxury Street, Mumbai, India</li>
+                        <li><i class="fas fa-phone"></i> +91 8920806070</li>
+                        <li><i class="fas fa-envelope"></i> info@altabique.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 10AM - 8PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="payment-methods">
+                    <span>We Accept:</span>
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fas fa-university"></i>
+                </div>
+                <p class="copyright">&copy; 2023 Altabique Couture. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay"></div>
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <h2>Altabique Couture</h2>
+            </div>
+            <button class="close-mobile-menu" aria-label="Close menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <nav class="mobile-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li class="has-submenu">
+                        <a href="#">Men <i class="fas fa-chevron-down"></i></a>
+                        <ul class="submenu">
+                            <li><a href="shop.html?category=wedding-sherwanis">Wedding Sherwanis</a></li>
+                            <li><a href="shop.html?category=festive-kurtas">Festive Kurtas</a></li>
+                            <li><a href="shop.html?category=casual-wear">Casual Wear</a></li>
+                            <li><a href="shop.html?category=Blazers">Blazers</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="shop.html?category=wedding">Wedding</a></li>
+                    <li><a href="shop.html?category=festive">Festive</a></li>
+                    <li><a href="shop.html?category=couture">Couture</a></li>
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-actions">
+                <a href="#" class="mobile-wishlist"><i class="far fa-heart"></i> Wishlist</a>
+                <a href="cart.html" class="mobile-cart"><i class="fas fa-shopping-bag"></i> Cart</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/theme.js"></script>
+</body>
+
+</html>

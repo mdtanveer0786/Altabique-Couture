@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Altabique Couture</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+</head>
+
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container">
+            <p>✨ Free Shipping on Orders Above ₹4999 | Premium Packaging | Easy Returns ✨</p>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-top">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" aria-label="Open menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="logo">
+                        <a href="index.html">
+                            <h1>Altabique Couture</h1>
+                            <span class="tagline">Ethnic Wear</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="header-center">
+                    <nav class="main-nav">
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="shop.html?category=men">Men</a></li>
+                            <li><a href="shop.html?category=wedding">Wedding</a></li>
+                            <li><a href="shop.html?category=festive">Festive</a></li>
+                            <li><a href="shop.html?category=couture">Couture</a></li>
+                            <li><a href="shop.html">Shop All</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="search-btn" aria-label="Search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <a href="#" class="wishlist-btn" aria-label="Wishlist">
+                            <i class="far fa-heart"></i>
+                            <span class="wishlist-count">0</span>
+                        </a>
+                        <a href="cart.html" class="cart-btn active" aria-label="Cart">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                        <button class="theme-toggle" aria-label="Toggle theme">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Section -->
+    <main class="cart-section">
+        <div class="container">
+            <div class="cart-header">
+                <h1 class="page-title">Shopping Cart</h1>
+                <div class="breadcrumbs">
+                    <a href="index.html">Home</a> /
+                    <a href="shop.html">Shop</a> /
+                    <span>Cart</span>
+                </div>
+            </div>
+
+            <div class="cart-container">
+                <!-- Cart Items -->
+                <div class="cart-items-section">
+                    <div class="cart-header-bar">
+                        <h2>Your Items (<span id="cartItemCount">0</span>)</h2>
+                        <button class="clear-cart" id="clearCartBtn">
+                            <i class="fas fa-trash"></i> Clear Cart
+                        </button>
+                    </div>
+
+                    <div class="cart-items" id="cartItemsContainer">
+                        <!-- Cart items will be loaded dynamically -->
+                    </div>
+
+                    <div class="empty-cart" id="emptyCart" style="display: none;">
+                        <i class="fas fa-shopping-bag empty-cart-icon"></i>
+                        <h3>Your cart is empty</h3>
+                        <p>Looks like you haven't added any items to your cart yet.</p>
+                        <a href="shop.html" class="btn btn-primary">Start Shopping</a>
+                    </div>
+                </div>
+
+                <!-- Cart Summary -->
+                <div class="cart-summary">
+                    <h3>Order Summary</h3>
+
+                    <div class="summary-details">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="subtotal">₹0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping</span>
+                            <span id="shipping">Calculated at checkout</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Estimated Tax</span>
+                            <span id="tax">₹0</span>
+                        </div>
+
+                        <div class="summary-divider"></div>
+
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span id="total">₹0</span>
+                        </div>
+                    </div>
+
+                    <div class="shipping-note">
+                        <i class="fas fa-truck"></i>
+                        <span>Free shipping on orders above ₹4999</span>
+                    </div>
+
+                    <a href="checkout.html" class="btn btn-primary checkout-btn" id="checkoutBtn">
+                        Proceed to Checkout
+                    </a>
+
+                    <a href="shop.html" class="continue-shopping">
+                        <i class="fas fa-arrow-left"></i> Continue Shopping
+                    </a>
+
+                    <div class="secure-checkout">
+                        <i class="fas fa-lock"></i>
+                        <span>Secure checkout · SSL encrypted</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recently Viewed -->
+            <section class="recently-viewed section-padding">
+                <div class="container">
+                    <h2 class="section-title">Recently Viewed</h2>
+                    <div class="products-grid" id="recentlyViewed">
+                        <!-- Recently viewed products will be loaded dynamically -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Newsletter -->
+    <section class="newsletter section-padding">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Complete Your Look</h2>
+                <p>Subscribe for styling tips and exclusive access to new collections.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col footer-brand">
+                    <div class="footer-logo">
+                        <h2>Altabique Couture</h2>
+                        <span class="tagline">Ethnic Wear</span>
+                    </div>
+                    <p class="footer-description">Redefining luxury ethnic fashion with contemporary designs and
+                        timeless craftsmanship.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="shop.html?category=men">Men's Collection</a></li>
+                        <li><a href="shop.html?category=wedding">Wedding Wear</a></li>
+                        <li><a href="shop.html?category=festive">Festive Wear</a></li>
+                        <li><a href="shop.html?category=couture">Couture Line</a></li>
+                        <li><a href="shop.html?category=accessories">Accessories</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Return & Exchange</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>About Us</h3>
+                    <ul>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="#">Craftsmanship</a></li>
+                        <li><a href="#">Stores</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Luxury Street, Mumbai, India</li>
+                        <li><i class="fas fa-phone"></i> +91 8920806070</li>
+                        <li><i class="fas fa-envelope"></i> info@altabique.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 10AM - 8PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="payment-methods">
+                    <span>We Accept:</span>
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fas fa-university"></i>
+                </div>
+                <p class="copyright">&copy; 2023 Altabique Couture. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay"></div>
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <h2>Altabique Couture</h2>
+            </div>
+            <button class="close-mobile-menu" aria-label="Close menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <nav class="mobile-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li class="has-submenu">
+                        <a href="#">Men <i class="fas fa-chevron-down"></i></a>
+                        <ul class="submenu">
+                            <li><a href="shop.html?category=wedding-sherwanis">Wedding Sherwanis</a></li>
+                            <li><a href="shop.html?category=festive-kurtas">Festive Kurtas</a></li>
+                            <li><a href="shop.html?category=casual-wear">Casual Wear</a></li>
+                            <li><a href="shop.html?category=Blazers">Blazers</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="shop.html?category=wedding">Wedding</a></li>
+                    <li><a href="shop.html?category=festive">Festive</a></li>
+                    <li><a href="shop.html?category=couture">Couture</a></li>
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-actions">
+                <a href="#" class="mobile-wishlist"><i class="far fa-heart"></i> Wishlist</a>
+                <a href="cart.html" class="mobile-cart"><i class="fas fa-shopping-bag"></i> Cart</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/theme.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Embroidered Sherwani - Altabique Couture</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+</head>
+
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container">
+            <p>✨ Free Shipping on Orders Above ₹4999 | Premium Packaging | Easy Returns ✨</p>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-top">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" aria-label="Open menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="logo">
+                        <a href="index.html">
+                            <h1>Altabique Couture</h1>
+                            <span class="tagline">Ethnic Wear</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="header-center">
+                    <nav class="main-nav">
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="shop.html?category=men">Men</a></li>
+                            <li><a href="shop.html?category=wedding">Wedding</a></li>
+                            <li><a href="shop.html?category=festive">Festive</a></li>
+                            <li><a href="shop.html?category=couture">Couture</a></li>
+                            <li><a href="shop.html">Shop All</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="search-btn" aria-label="Search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <a href="#" class="wishlist-btn" aria-label="Wishlist">
+                            <i class="far fa-heart"></i>
+                            <span class="wishlist-count">0</span>
+                        </a>
+                        <a href="cart.html" class="cart-btn" aria-label="Cart">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                        <button class="theme-toggle" aria-label="Toggle theme">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Details -->
+    <main class="product-details">
+        <div class="container">
+            <!-- Breadcrumbs -->
+            <div class="breadcrumbs">
+                <a href="index.html">Home</a> /
+                <a href="shop.html">Shop</a> /
+                <a href="shop.html?category=wedding-sherwanis" id="productCategoryLink">Wedding Sherwanis</a> /
+                <span id="productName">Royal Embroidered Sherwani</span>
+            </div>
+
+            <div class="product-container">
+                <!-- Product Gallery -->
+                <div class="product-gallery">
+                    <div class="main-image">
+                        <img id="mainProductImage"
+                            src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Royal Embroidered Sherwani">
+                        <button class="image-zoom" title="Zoom Image">
+                            <i class="fas fa-search-plus"></i>
+                        </button>
+                    </div>
+                    <div class="thumbnail-images" id="thumbnailImages">
+                        <!-- Thumbnails will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info-section" id="productInfoSection">
+                    <!-- Product info will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Product Tabs -->
+            <div class="product-details-tabs">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="description">Description</button>
+                    <button class="tab-btn" data-tab="details">Product Details</button>
+                    <button class="tab-btn" data-tab="size-guide">Size Guide</button>
+                    <button class="tab-btn" data-tab="reviews">Reviews</button>
+                </div>
+
+                <div class="tab-content active" id="descriptionTab">
+                    <div class="tab-content-inner">
+                        <h3>Craftsmanship & Design</h3>
+                        <p id="productDescription">Exquisite hand-embroidered sherwani with intricate zari work and
+                            premium silk fabric. Perfect for the royal groom. Crafted by master artisans with over 20
+                            years of experience in traditional embroidery techniques.</p>
+
+                        <h3>Key Features</h3>
+                        <ul>
+                            <li>Hand-embroidered with real zari thread</li>
+                            <li>Made from premium Banarasi silk</li>
+                            <li>Traditional Mughal-inspired motifs</li>
+                            <li>Fully lined for comfort and structure</li>
+                            <li>Gold-plated buttons with intricate detailing</li>
+                            <li>Available in custom sizing options</li>
+                        </ul>
+
+                        <h3>Occasion</h3>
+                        <p>Perfect for weddings, engagement ceremonies, and other formal ethnic occasions. Makes an
+                            excellent choice for the groom or wedding guests.</p>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="detailsTab">
+                    <div class="tab-content-inner">
+                        <table class="details-table">
+                            <tr>
+                                <td>Fabric</td>
+                                <td id="productFabric">Pure Silk with Zari Embroidery</td>
+                            </tr>
+                            <tr>
+                                <td>Color</td>
+                                <td id="productColor">Ivory & Gold</td>
+                            </tr>
+                            <tr>
+                                <td>Pattern</td>
+                                <td>Hand-embroidered</td>
+                            </tr>
+                            <tr>
+                                <td>Care Instructions</td>
+                                <td>Dry clean only. Store in a cool, dry place. Avoid direct sunlight.</td>
+                            </tr>
+                            <tr>
+                                <td>Country of Origin</td>
+                                <td>India</td>
+                            </tr>
+                            <tr>
+                                <td>Delivery Time</td>
+                                <td>5-7 business days. Express delivery available.</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="size-guideTab">
+                    <div class="tab-content-inner">
+                        <h3>Size Guide</h3>
+                        <p>Refer to the table below for accurate sizing. For custom sizing, please contact our customer
+                            service.</p>
+
+                        <table class="details-table">
+                            <thead>
+                                <tr>
+                                    <th>Size</th>
+                                    <th>Chest (inches)</th>
+                                    <th>Waist (inches)</th>
+                                    <th>Shoulder (inches)</th>
+                                    <th>Length (inches)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sizeGuideTable">
+                                <!-- Size guide will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+
+                        <div class="size-guide-tips">
+                            <h4>Measurement Tips:</h4>
+                            <ul>
+                                <li>Measure over undergarments for accurate sizing</li>
+                                <li>Keep the measuring tape parallel to the ground</li>
+                                <li>For chest, measure around the fullest part</li>
+                                <li>For length, measure from shoulder to desired length</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="reviewsTab">
+                    <div class="tab-content-inner">
+                        <div class="reviews-summary">
+                            <div class="overall-rating">
+                                <h3>Customer Reviews</h3>
+                                <div class="rating-large">
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                    <span class="rating-value">4.8 out of 5</span>
+                                    <span class="review-count">(128 reviews)</span>
+                                </div>
+                            </div>
+
+                            <div class="rating-breakdown">
+                                <div class="rating-bar">
+                                    <span>5 stars</span>
+                                    <div class="bar">
+                                        <div class="fill" style="width: 70%;"></div>
+                                    </div>
+                                    <span>70%</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>4 stars</span>
+                                    <div class="bar">
+                                        <div class="fill" style="width: 20%;"></div>
+                                    </div>
+                                    <span>20%</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>3 stars</span>
+                                    <div class="bar">
+                                        <div class="fill" style="width: 7%;"></div>
+                                    </div>
+                                    <span>7%</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>2 stars</span>
+                                    <div class="bar">
+                                        <div class="fill" style="width: 2%;"></div>
+                                    </div>
+                                    <span>2%</span>
+                                </div>
+                                <div class="rating-bar">
+                                    <span>1 star</span>
+                                    <div class="bar">
+                                        <div class="fill" style="width: 1%;"></div>
+                                    </div>
+                                    <span>1%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="reviews-list">
+                            <div class="review">
+                                <div class="review-header">
+                                    <div class="reviewer">
+                                        <span class="reviewer-name">Rajesh Kumar</span>
+                                        <div class="review-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <span class="review-date">2 weeks ago</span>
+                                </div>
+                                <h4 class="review-title">Perfect for my wedding!</h4>
+                                <p class="review-text">The sherwani exceeded my expectations. The embroidery is
+                                    exquisite and the fit was perfect. Received countless compliments on my wedding day.
+                                </p>
+                            </div>
+
+                            <div class="review">
+                                <div class="review-header">
+                                    <div class="reviewer">
+                                        <span class="reviewer-name">Amit Sharma</span>
+                                        <div class="review-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <span class="review-date">1 month ago</span>
+                                </div>
+                                <h4 class="review-title">Excellent quality</h4>
+                                <p class="review-text">The fabric quality is outstanding. The only reason for 4 stars is
+                                    that it took a bit longer to arrive than expected. Otherwise perfect!</p>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-outline view-all-reviews">
+                            View All Reviews <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Products -->
+            <section class="related-products section-padding">
+                <div class="container">
+                    <h2 class="section-title">You May Also Like</h2>
+                    <div class="products-grid" id="relatedProducts">
+                        <!-- Related products will be loaded dynamically -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Newsletter -->
+    <section class="newsletter section-padding">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Join Our Exclusive Community</h2>
+                <p>Be the first to know about new collections, exclusive offers, and styling tips.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col footer-brand">
+                    <div class="footer-logo">
+                        <h2>Altabique Couture</h2>
+                        <span class="tagline">Ethnic Wear</span>
+                    </div>
+                    <p class="footer-description">Redefining luxury ethnic fashion with contemporary designs and
+                        timeless craftsmanship.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="shop.html?category=men">Men's Collection</a></li>
+                        <li><a href="shop.html?category=wedding">Wedding Wear</a></li>
+                        <li><a href="shop.html?category=festive">Festive Wear</a></li>
+                        <li><a href="shop.html?category=couture">Couture Line</a></li>
+                        <li><a href="shop.html?category=accessories">Accessories</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Return & Exchange</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>About Us</h3>
+                    <ul>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="#">Craftsmanship</a></li>
+                        <li><a href="#">Stores</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Luxury Street, Mumbai, India</li>
+                        <li><i class="fas fa-phone"></i> +91 8920806070</li>
+                        <li><i class="fas fa-envelope"></i> info@altabique.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 10AM - 8PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="payment-methods">
+                    <span>We Accept:</span>
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fas fa-university"></i>
+                </div>
+                <p class="copyright">&copy; 2023 Altabique Couture. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay"></div>
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <h2>Altabique Couture</h2>
+            </div>
+            <button class="close-mobile-menu" aria-label="Close menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <nav class="mobile-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li class="has-submenu">
+                        <a href="#">Men <i class="fas fa-chevron-down"></i></a>
+                        <ul class="submenu">
+                            <li><a href="shop.html?category=wedding-sherwanis">Wedding Sherwanis</a></li>
+                            <li><a href="shop.html?category=festive-kurtas">Festive Kurtas</a></li>
+                            <li><a href="shop.html?category=casual-wear">Casual Wear</a></li>
+                            <li><a href="shop.html?category=Blazers">Blazers</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="shop.html?category=wedding">Wedding</a></li>
+                    <li><a href="shop.html?category=festive">Festive</a></li>
+                    <li><a href="shop.html?category=couture">Couture</a></li>
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-actions">
+                <a href="#" class="mobile-wishlist"><i class="far fa-heart"></i> Wishlist</a>
+                <a href="cart.html" class="mobile-cart"><i class="fas fa-shopping-bag"></i> Cart</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/slider.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/product.js"></script>
+</body>
+
+</html>

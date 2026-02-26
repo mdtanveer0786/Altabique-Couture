@@ -18,10 +18,30 @@ class ShopPage {
     }
 
     init() {
-        this.loadProducts();
         this.setupEventListeners();
         this.populateFilters();
         this.parseUrlParams();
+        this.setupMobileFilters();
+    }
+
+    setupMobileFilters() {
+        const filterBtn = document.getElementById('filterMobileBtn');
+        const closeBtn = document.getElementById('closeFilters');
+        const sidebar = document.getElementById('filtersSidebar');
+
+        if (filterBtn && sidebar) {
+            filterBtn.addEventListener('click', () => {
+                sidebar.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+
+        if (closeBtn && sidebar) {
+            closeBtn.addEventListener('click', () => {
+                sidebar.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
     }
 
     loadProducts() {
@@ -354,6 +374,13 @@ class ShopPage {
                 this.currentPage = 1;
                 this.loadProducts();
                 this.showNotification('Filters applied', 'success');
+                
+                // Close sidebar on mobile
+                const sidebar = document.getElementById('filtersSidebar');
+                if (sidebar && window.innerWidth < 992) {
+                    sidebar.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
             });
         }
 
@@ -364,6 +391,13 @@ class ShopPage {
                 this.clearFilters();
                 this.loadProducts();
                 this.showNotification('Filters cleared', 'info');
+                
+                // Close sidebar on mobile
+                const sidebar = document.getElementById('filtersSidebar');
+                if (sidebar && window.innerWidth < 992) {
+                    sidebar.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
             });
         }
 
@@ -375,6 +409,13 @@ class ShopPage {
                     this.collectFilters();
                     this.currentPage = 1;
                     this.loadProducts();
+                    
+                    // Close sidebar on mobile
+                    const sidebar = document.getElementById('filtersSidebar');
+                    if (sidebar && window.innerWidth < 992) {
+                        sidebar.classList.remove('active');
+                        document.body.style.overflow = '';
+                    }
                 }
             }
         });
@@ -401,8 +442,8 @@ class ShopPage {
 
         // Collect category filters
         const categoryCheckboxes = document.querySelectorAll('input[data-filter="category"]:checked');
-        if (categoryCheckboxes.length === 1) {
-            this.filters.category = categoryCheckboxes[0].value;
+        if (categoryCheckboxes.length > 0) {
+            this.filters.category = Array.from(categoryCheckboxes).map(cb => cb.value);
         }
 
         // Collect size filters
@@ -490,9 +531,7 @@ class ShopPage {
         // Search query from URL
         const searchQuery = urlParams.get('q');
         if (searchQuery) {
-            // In a real implementation, you would filter products by search query
-            console.log('Search query:', searchQuery);
-            // For now, we'll just show a message
+            this.filters.query = searchQuery;
             document.querySelector('.page-subtitle').textContent = `Search results for: "${searchQuery}"`;
         }
 

@@ -248,8 +248,24 @@ class DataHelper {
     static filterProducts(filters) {
         let filtered = [...PRODUCTS_DATA.products];
 
+        if (filters.query) {
+            const query = filters.query.toLowerCase();
+            filtered = filtered.filter(product =>
+                product.name.toLowerCase().includes(query) ||
+                product.category.toLowerCase().includes(query) ||
+                product.tags.some(tag => tag.toLowerCase().includes(query)) ||
+                product.description.toLowerCase().includes(query)
+            );
+        }
+
         if (filters.category && filters.category !== 'all') {
-            filtered = filtered.filter(product => product.category === filters.category);
+            if (Array.isArray(filters.category)) {
+                if (filters.category.length > 0) {
+                    filtered = filtered.filter(product => filters.category.includes(product.category));
+                }
+            } else {
+                filtered = filtered.filter(product => product.category === filters.category);
+            }
         }
 
         if (filters.minPrice || filters.maxPrice) {

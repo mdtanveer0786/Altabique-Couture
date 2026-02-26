@@ -42,8 +42,11 @@ class AltabiqueApp {
                 e.preventDefault();
                 const submenu = link.nextElementSibling;
                 submenu.classList.toggle('active');
-                link.querySelector('i').classList.toggle('fa-chevron-down');
-                link.querySelector('i').classList.toggle('fa-chevron-up');
+                const icon = link.querySelector('i');
+                if (icon) {
+                    icon.classList.toggle('fa-chevron-down');
+                    icon.classList.toggle('fa-chevron-up');
+                }
             });
         });
 
@@ -172,6 +175,7 @@ class AltabiqueApp {
     }
 
     initializeComponents() {
+        this.initAnnouncementSlider();
         // Initialize tooltips
         this.initializeTooltips();
 
@@ -180,6 +184,19 @@ class AltabiqueApp {
 
         // Initialize intersection observer for animations
         this.initializeAnimations();
+    }
+
+    initAnnouncementSlider() {
+        const items = document.querySelectorAll('.announcement-item');
+        if (items.length === 0) return;
+
+        let currentIndex = 0;
+
+        setInterval(() => {
+            items[currentIndex].classList.remove('active');
+            currentIndex = (currentIndex + 1) % items.length;
+            items[currentIndex].classList.add('active');
+        }, 4000);
     }
 
     initializeTooltips() {
@@ -366,28 +383,8 @@ class AltabiqueApp {
             });
         });
 
-        // Wishlist buttons
-        const wishlistBtns = document.querySelectorAll('.wishlist-btn');
-        wishlistBtns.forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const productCard = btn.closest('.product-card');
-                const productId = productCard.dataset.productId;
-
-                if (WishlistManager.isInWishlist(productId)) {
-                    WishlistManager.removeFromWishlist(productId);
-                    btn.innerHTML = '<i class="far fa-heart"></i>';
-                    btn.classList.remove('active');
-                    this.showNotification('Removed from wishlist', 'info');
-                } else {
-                    WishlistManager.addToWishlist(productId);
-                    btn.innerHTML = '<i class="fas fa-heart"></i>';
-                    btn.classList.add('active');
-                    this.showNotification('Added to wishlist!', 'success');
-                }
-            });
-        });
-
+        // Wishlist buttons - Removed duplicate listeners (handled by wishlist.js)
+        
         // Quick view buttons
         const quickViewBtns = document.querySelectorAll('.quick-view-btn');
         quickViewBtns.forEach(btn => {
@@ -523,9 +520,10 @@ class AltabiqueApp {
                     top: 20px;
                     right: 20px;
                     padding: 1rem 1.5rem;
-                    background: white;
+                    background: var(--color-white);
+                    color: var(--color-text);
                     border-radius: 8px;
-                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    box-shadow: var(--shadow-lg);
                     display: flex;
                     align-items: center;
                     justify-content: space-between;
@@ -533,14 +531,15 @@ class AltabiqueApp {
                     z-index: 10000;
                     animation: slideIn 0.3s ease;
                     max-width: 400px;
+                    border: 1px solid var(--color-border);
                 }
                 
                 .notification-success {
-                    border-left: 4px solid #28a745;
+                    border-left: 4px solid var(--color-success);
                 }
                 
                 .notification-error {
-                    border-left: 4px solid #dc3545;
+                    border-left: 4px solid var(--color-error);
                 }
                 
                 .notification-info {
@@ -551,7 +550,7 @@ class AltabiqueApp {
                     background: none;
                     border: none;
                     cursor: pointer;
-                    color: #666;
+                    color: var(--color-text-light);
                 }
                 
                 @keyframes slideIn {

@@ -13,6 +13,26 @@ class ProductPage {
         this.getProductIdFromUrl();
         this.loadProduct();
         this.setupEventListeners();
+        this.addToRecentlyViewed();
+    }
+
+    addToRecentlyViewed() {
+        if (!this.productId) return;
+
+        let recentlyViewed = JSON.parse(localStorage.getItem('altabique_recently_viewed') || '[]');
+
+        // Remove current product if it already exists to avoid duplicates
+        recentlyViewed = recentlyViewed.filter(id => id !== this.productId);
+
+        // Add to front of the array
+        recentlyViewed.unshift(this.productId);
+
+        // Keep only top 10
+        if (recentlyViewed.length > 10) {
+            recentlyViewed = recentlyViewed.slice(0, 10);
+        }
+
+        localStorage.setItem('altabique_recently_viewed', JSON.stringify(recentlyViewed));
     }
 
     getProductIdFromUrl() {
@@ -309,8 +329,11 @@ class ProductPage {
     }
 
     updateTabContent() {
-        // Update product name in tabs
-        document.getElementById('productName').textContent = this.product.name;
+        // Update product name in breadcrumbs
+        const breadcrumbProduct = document.getElementById('breadcrumbProductName');
+        if (breadcrumbProduct) {
+            breadcrumbProduct.textContent = this.product.name;
+        }
 
         // Update category link
         const categoryLink = document.getElementById('productCategoryLink');
@@ -370,7 +393,7 @@ class ProductPage {
     }
 
     updateBreadcrumbs() {
-        const breadcrumbProduct = document.getElementById('productName');
+        const breadcrumbProduct = document.getElementById('breadcrumbProductName');
         if (breadcrumbProduct) {
             breadcrumbProduct.textContent = this.product.name;
         }
